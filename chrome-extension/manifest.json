@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Handmake \u2014 shared browser actions",
+  "version": "0.4.0",
+  "description": "Share approved browser actions: GitHub team repo setup, notifications, Facebook privacy and AWS budgets.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Create a Handmake link"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/settings*"
+      ],
+      "js": [
+        "core.js",
+        "facebook.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.console.aws.amazon.com/billing/*",
+        "https://*.console.aws.amazon.com/costmanagement/*",
+        "https://*.console.aws.amazon.com/cost-management/*"
+      ],
+      "js": [
+        "core.js",
+        "aws.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://github.com/settings/notifications*"
+      ],
+      "js": [
+        "core.js",
+        "github.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://github.com/new*",
+        "https://github.com/*/*"
+      ],
+      "js": [
+        "repo-plan.js",
+        "github-repo.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "repo-background.js"
+  }
+}
