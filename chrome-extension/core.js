@@ -57,5 +57,5 @@
     return {changed};
   }
   const api={GITHUB_LINK,isGithubActionURL,executeGithub,AWS_LINK,isAwsActionURL,validEmail,prepareAws,LINK,parseRequest,isActionURL,execute,normalizeLabel,controlLabel};
-  if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.Handmake=api;root.DoLink=api;}
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else {root.Relay=api;root.Handmake=api;root.DoLink=api;}
 })(globalThis);

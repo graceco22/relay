@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Handmake \u2014 shared browser actions",
-  "version": "0.4.0",
+  "name": "Relay \u2014 shared browser actions",
+  "version": "0.5.0",
   "description": "Share approved browser actions: GitHub team repo setup, notifications, Facebook privacy and AWS budgets.",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Create a Handmake link"
+    "default_title": "Create a Relay link"
   },
   "content_scripts": [
     {
